@@ -1,0 +1,143 @@
+<!--
+===========================================
+Tugas Pertemuan 5 - JavaScript (Versi HTML)
+Nama   : Adam Paris Dinah
+Kampus : Politeknik Negeri Sriwijaya
+===========================================
+-->
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Tugas 5 - Manajemen Produk</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #1e1e1e;
+      color: #e0e0e0;
+      padding: 20px;
+    }
+
+    h2 {
+      color: #00ffb3;
+    }
+
+    button {
+      margin: 5px;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      background-color: #00ffb3;
+      color: #000;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #00d496;
+    }
+
+    ul {
+      background-color: #2a2a2a;
+      padding: 15px;
+      border-radius: 10px;
+      list-style-type: none;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    input {
+      padding: 6px;
+      border-radius: 4px;
+      border: none;
+      margin-right: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h2>🛒 Sistem Manajemen Produk</h2>
+
+  <label>Nama Produk: </label>
+  <input type="text" id="namaProduk" placeholder="Masukkan nama produk">
+  <label>Harga: </label>
+  <input type="number" id="hargaProduk" placeholder="Masukkan harga">
+  <br><br>
+
+  <button id="tambahProduk">Tambah Produk</button>
+  <button id="hapusProduk">Hapus Produk</button>
+  <button id="tampilProduk">Tampilkan Semua Produk</button>
+
+  <h3>Daftar Produk:</h3>
+  <ul id="daftarProduk"></ul>
+
+  <script>
+    // === Data Produk Awal (Minimal 5) ===
+    let produkList = [
+      { id: 1, nama: "Laptop", harga: 12000000 },
+      { id: 2, nama: "Smartphone", harga: 5000000 },
+      { id: 3, nama: "Headset", harga: 300000 },
+      { id: 4, nama: "Keyboard", harga: 250000 },
+      { id: 5, nama: "Monitor", harga: 2000000 }
+    ];
+
+    // === Fungsi Menampilkan Semua Produk (Destructuring) ===
+    function tampilkanProduk() {
+      const daftar = document.getElementById("daftarProduk");
+      daftar.innerHTML = "";
+      produkList.forEach(({ id, nama, harga }) => {
+        const li = document.createElement("li");
+        li.textContent = `ID: ${id} | Nama: ${nama} | Harga: Rp ${harga}`;
+        daftar.appendChild(li);
+      });
+    }
+
+    // === Fungsi Menambah Produk (Spread Operator + Rest Parameter) ===
+    function tambahProdukBaru(...produkBaru) {
+      produkList = [...produkList, ...produkBaru];
+      alert("✅ Produk berhasil ditambahkan!");
+      tampilkanProduk();
+    }
+
+    // === Fungsi Menghapus Produk (Destructuring) ===
+    function hapusProduk(...id) {
+      id.forEach((hapusId) => {
+        const index = produkList.findIndex((p) => p.id === hapusId);
+        if (index !== -1) {
+          const [dihapus] = produkList.splice(index, 1);
+          alert(`❌ Produk '${dihapus.nama}' berhasil dihapus.`);
+        } else {
+          alert(`⚠️ Produk dengan ID ${hapusId} tidak ditemukan.`);
+        }
+      });
+      tampilkanProduk();
+    }
+
+    // === Event Listener untuk Tombol ===
+    document.getElementById("tambahProduk").addEventListener("click", () => {
+      const nama = document.getElementById("namaProduk").value.trim();
+      const harga = Number(document.getElementById("hargaProduk").value);
+      if (nama && harga > 0) {
+        const idBaru = produkList.length ? produkList[produkList.length - 1].id + 1 : 1;
+        tambahProdukBaru({ id: idBaru, nama, harga });
+        document.getElementById("namaProduk").value = "";
+        document.getElementById("hargaProduk").value = "";
+      } else {
+        alert("Masukkan nama dan harga produk yang valid!");
+      }
+    });
+
+    document.getElementById("hapusProduk").addEventListener("click", () => {
+      const hapusId = Number(prompt("Masukkan ID produk yang ingin dihapus:"));
+      if (hapusId) hapusProduk(hapusId);
+    });
+
+    document.getElementById("tampilProduk").addEventListener("click", tampilkanProduk);
+
+    // === Tampilkan Data Awal ===
+    tampilkanProduk();
+  </script>
+</body>
+</html>
